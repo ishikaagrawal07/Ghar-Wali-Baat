@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brown: #4a2e20;
+  --color-orange: #f57c00;
+  --color-cream: #fff8f0;
+  --color-olive: #5b8a3c;
+  --color-gold: #d8a431;
+  --color-text: #2d2d2d;
+
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-poppins);
+  --font-hindi: var(--font-mukta);
+
+  --radius-card: 16px;
+  --radius-panel: 24px;
+  --radius-hero: 32px;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-text);
+  font-family: var(--font-body), sans-serif;
+}

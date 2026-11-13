@@ -1,24 +1,137 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-brown: #4a2e20;
-  --color-orange: #f57c00;
-  --color-cream: #fff8f0;
-  --color-olive: #5b8a3c;
-  --color-gold: #d8a431;
-  --color-text: #2d2d2d;
+  /* Brand palette — mirrors docs/03-design-system.md */
+  --color-maroon: #701f32;
+  --color-wine: #8b2635;
+  --color-ivory: #f9f6ef;
+  --color-gold: #c9a227;
+  --color-forest: #556b2f;
+  --color-chocolate: #3b2416;
+  --color-beige: #ede3d3;
 
-  --font-heading: var(--font-playfair);
-  --font-body: var(--font-poppins);
+  --font-display: var(--font-playfair);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-dm-sans);
   --font-hindi: var(--font-mukta);
 
-  --radius-card: 16px;
-  --radius-panel: 24px;
-  --radius-hero: 32px;
+  --radius-card: 4px;
+  --radius-panel: 8px;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body {
-  background: var(--color-cream);
-  color: var(--color-text);
-  font-family: var(--font-body), sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-chocolate);
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: var(--color-maroon);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Brand loader (pure CSS so it never blocks on JS) ---------- */
+
+.brand-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: var(--color-maroon);
+  animation: loader-out 0.7s var(--ease-premium) 1.25s forwards;
+}
+
+/* Returning visitors in the same session skip the loader (flag set by an inline script in layout.tsx). */
+html[data-seen] .brand-loader {
+  display: none;
+}
+
+.brand-loader__ring {
+  animation: loader-spin 6s linear infinite;
+  transform-origin: center;
+}
+
+.brand-loader__mark {
+  animation: loader-mark 0.9s var(--ease-premium) 0.1s both;
+}
+
+.brand-loader__tagline {
+  animation: loader-mark 0.9s var(--ease-premium) 0.45s both;
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loader-mark {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+@keyframes loader-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* ---------- Instagram marquee ---------- */
+
+.marquee {
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+
+.marquee--reverse {
+  animation-direction: reverse;
+}
+
+.marquee-group:hover .marquee {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
 }

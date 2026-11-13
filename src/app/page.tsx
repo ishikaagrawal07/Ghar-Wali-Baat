@@ -1,29 +1,27 @@
-import Footer from "@/components/layout/Footer";
-import Hero from "@/components/sections/Hero";
-import WhyGharwaliBaat from "@/components/sections/WhyGharwaliBaat";
-import HomemadeCollection from "@/components/sections/HomemadeCollection";
-import TraditionalRecipes from "@/components/sections/TraditionalRecipes";
-import HomemadePromise from "@/components/sections/HomemadePromise";
-import MeetOurKitchen from "@/components/sections/MeetOurKitchen";
-import CraftedInSmallBatches from "@/components/sections/CraftedInSmallBatches";
-import CustomerStories from "@/components/sections/CustomerStories";
-import FollowOurJourney from "@/components/sections/FollowOurJourney";
+import Hero from "@/components/home/Hero";
+import SignatureCollection from "@/components/home/SignatureCollection";
+import OurPromise from "@/components/home/OurPromise";
+import GharwaliExperience from "@/components/home/GharwaliExperience";
+import CategoryDiscovery from "@/components/home/CategoryDiscovery";
+import ArtOfPackaging from "@/components/home/ArtOfPackaging";
+import CustomerLove from "@/components/home/CustomerLove";
+import OurStoryTeaser from "@/components/home/OurStoryTeaser";
+import InstagramGallery from "@/components/home/InstagramGallery";
 
+// Section rhythm alternates dark → light → beige so the scroll reads like chapters.
+// The newsletter lives at the top of the footer (shared by every page).
 export default function Home() {
   return (
     <>
-      <main>
-        <Hero />
-        <WhyGharwaliBaat />
-        <HomemadeCollection />
-        <TraditionalRecipes />
-        <HomemadePromise />
-        <MeetOurKitchen />
-        <CraftedInSmallBatches />
-        <CustomerStories />
-        <FollowOurJourney />
-      </main>
-      <Footer />
+      <Hero />
+      <SignatureCollection />
+      <OurPromise />
+      <GharwaliExperience />
+      <CategoryDiscovery />
+      <ArtOfPackaging />
+      <CustomerLove />
+      <OurStoryTeaser />
+      <InstagramGallery />
     </>
   );
 }

@@ -41,7 +41,7 @@ export default function CategoryDiscovery() {
                     i === 3 ? "object-[center_60%]" : ""
                   }`}
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-chocolate/80 via-chocolate/10 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-chocolate/90 via-chocolate/45 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-ivory md:p-8">
                   <div>
                     <p lang="hi" className="font-hindi text-sm text-gold">

@@ -23,7 +23,7 @@ export default function WishButton({
       onClick={() => toggleWish(slug)}
       aria-pressed={active}
       aria-label={active ? `Remove ${name} from wishlist` : `Save ${name} to wishlist`}
-      className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-ivory/90 text-maroon transition-colors hover:bg-ivory ${className}`}
+      className={`z-10 flex h-10 w-10 items-center justify-center rounded-full bg-ivory/90 text-maroon transition-colors hover:bg-ivory ${className}`}
     >
       <Heart className="h-4 w-4" strokeWidth={1.5} fill={active ? "currentColor" : "none"} aria-hidden />
     </motion.button>

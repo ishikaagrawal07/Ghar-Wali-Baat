@@ -8,82 +8,51 @@ Apple · Country Delight · Farmley · Blue Tokai · The Whole Truth · Luxury F
 
 ## Color Palette
 
-| Name | Hex | CSS variable | Usage |
+Direction (Nov 2026): **"Traditional Indian Taste. Premium Modern Experience."** Maroon is the primary brand colour; gold is a restrained highlight; ivory gives breathing space; green signals freshness. The logo keeps its original brown + orange wordmark.
+
+| Name | Hex | Tailwind token | Usage |
 |---|---|---|---|
-| Primary Brown | `#4A2E20` | `--color-brown` | Headings, primary text on light backgrounds, wordmark "Gharwali" |
-| Primary Orange | `#F57C00` | `--color-orange` | Primary CTAs, accents, wordmark "बात" |
-| Cream Background | `#FFF8F0` | `--color-cream` | Default page/section background |
-| Olive Green | `#5B8A3C` | `--color-olive` | Secondary accents, "natural/no preservatives" badges |
-| Gold Accent | `#D8A431` | `--color-gold` | Decorative accents, dividers, premium highlights |
-| White | `#FFFFFF` | `--color-white` | Cards, elevated surfaces |
-| Dark Text | `#2D2D2D` | `--color-text` | Body copy |
+| Deep Maroon | `#701F32` | `maroon` | Primary brand colour, CTAs, footer, announcement bar |
+| Royal Maroon | `#8B2635` | `wine` | Hover states, secondary emphasis |
+| Warm Ivory | `#F9F6EF` | `ivory` | Default page background, text on dark surfaces |
+| Antique Gold | `#C9A227` | `gold` | Subtle premium highlights, hairlines, accent type — never large fills |
+| Forest Green | `#556B2F` | `forest` | Freshness / natural cues (e.g. verified badges) |
+| Chocolate Brown | `#3B2416` | `chocolate` | Body text, dark sections |
+| Soft Beige | `#EDE3D3` | `beige` | Alternate section background, image placeholders |
 
-Never introduce colorful gradients. Never use colors outside this palette without updating this document first.
-
-### Suggested Tailwind token mapping
-
-```js
-// tailwind.config.js (excerpt)
-theme: {
-  extend: {
-    colors: {
-      brown: '#4A2E20',
-      orange: '#F57C00',
-      cream: '#FFF8F0',
-      olive: '#5B8A3C',
-      gold: '#D8A431',
-      text: '#2D2D2D',
-    },
-  },
-}
-```
+Tokens live in `src/app/globals.css` (`@theme`). No decorative gradients — dark scrims over photography for text legibility are the only exception.
 
 ## Typography
 
 | Role | Typeface | Notes |
 |---|---|---|
-| Headings | Playfair Display | Serif, editorial, used for all H1–H3 |
-| Body | Poppins | Latin body copy, UI labels, buttons |
-| Hindi | Mukta | Any Devanagari text (tagline, wordmark accompaniment) |
+| Headings | Playfair Display | H1–H3, regular weight — avoid heavy bold |
+| Editorial accent | Cormorant Garamond (italic) | Second line of headings, pull quotes |
+| Body / UI | DM Sans | Body copy, labels, buttons (uppercase + tracking for small labels) |
+| Hindi | Mukta | Any Devanagari text — always with `lang="hi"` |
 
-Load via `next/font` for performance; do not use external `<link>` font tags.
+Loaded via `next/font`; never external `<link>` tags.
+
+## Corner Radius
+
+Restrained, editorial: `4px` (cards, buttons — `rounded-card`) and `8px` (panels, modals — `rounded-panel`). Fully round only for genuinely circular controls (icon buttons, chips).
+
+## Motion
+
+All motion is built from the shared primitives in `src/components/motion/primitives.tsx` (Reveal, SplitText, Parallax, MaskReveal, DrawRule, LineArt) using one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`. Slow and soft, never bouncy. `prefers-reduced-motion` is respected globally.
 
 ## Spacing
 
 - Use an **8pt spacing grid** throughout (multiples of 8px for margins, padding, gaps).
 - Whitespace should be generous — when in doubt, add more space, not less.
 
-## Corner Radius
+## Buttons & Cards
 
-Use only: `16px` · `24px` · `32px`
-
-No sharp corners, no fully-pill/circular buttons unless the component is genuinely circular (e.g. an icon button).
-
-## Buttons
-
-- Large touch targets
-- Rounded corners (16px)
-- Soft shadow, no hard borders
-- See exact height and CTA rules in [05-ui-guidelines.md](./05-ui-guidelines.md)
-
-## Cards
-
-- Minimal
-- Soft shadow only — no hard borders
-- 16px radius
+- Buttons: 52px height, 4px radius, uppercase tracked label; one primary CTA per section.
+- Cards: minimal, 4px radius, hairline dividers over heavy shadows; image zoom on hover.
 
 ## Icons
 
 - Minimal outline icons only
 - No cartoon or filled/colorful icon sets
 - Photography is the hero of the interface — icons stay quiet and functional
-
-## Animation
-
-Use sparingly, always subtle and premium — never bouncy or playful:
-
-- Fade
-- Scale
-- Parallax (hero/section backgrounds)
-- Image zoom (on hover, product photography)
-- Hover lift (cards, buttons)

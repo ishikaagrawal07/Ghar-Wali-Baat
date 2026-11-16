@@ -3,7 +3,7 @@ import WishlistGrid from "@/components/shop/WishlistGrid";
 import Container from "@/components/ui/Container";
 import PageHeader from "@/components/ui/PageHeader";
 
-export const metadata: Metadata = { title: "Wishlist" };
+export const metadata: Metadata = { title: "Wishlist", robots: { index: false, follow: true } };
 
 export default function WishlistPage() {
   return (

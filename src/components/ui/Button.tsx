@@ -12,7 +12,7 @@ const variants: Record<Variant, string> = {
 };
 
 const base =
-  "group inline-flex h-13 items-center justify-center gap-3 rounded-card px-7 text-[13px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 ease-(--ease-premium) disabled:cursor-not-allowed disabled:opacity-50";
+  "group inline-flex h-13 items-center justify-center gap-3 whitespace-nowrap rounded-card px-5 text-[12px] font-medium uppercase tracking-[0.12em] sm:px-7 sm:text-[13px] sm:tracking-[0.16em] transition-colors duration-300 ease-(--ease-premium) disabled:cursor-not-allowed disabled:opacity-50";
 
 export default function Button({
   children,

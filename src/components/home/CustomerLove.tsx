@@ -17,8 +17,8 @@ export default function CustomerLove() {
         {reviews.length === 0 ? (
           <Reveal delay={0.2} className="mt-14">
             {/* Designed empty state — real reviews only, never placeholders. */}
-            <div className="relative grid gap-10 overflow-hidden rounded-panel border border-chocolate/10 bg-ivory p-8 md:grid-cols-[auto_1fr_auto] md:items-center md:p-14">
-              <span aria-hidden className="font-serif text-[120px] leading-[0.6] text-gold md:text-[160px]">
+            <div className="relative grid gap-6 overflow-hidden rounded-panel md:gap-10 border border-chocolate/10 bg-ivory p-8 md:grid-cols-[auto_1fr_auto] md:items-center md:p-14">
+              <span aria-hidden className="font-serif text-[90px] leading-[0.5] text-gold md:text-[160px] md:leading-[0.6]">
                 &ldquo;
               </span>
               <div>
@@ -30,7 +30,7 @@ export default function CustomerLove() {
                   our snacks? Tell us how they tasted — your review could be the first one here.
                 </p>
               </div>
-              <Button href="/contact" variant="outline" arrow>
+              <Button href="/contact" variant="outline" arrow className="max-md:w-full">
                 Share your experience
               </Button>
             </div>

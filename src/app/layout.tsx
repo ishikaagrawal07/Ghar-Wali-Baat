@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans, Mukta, Playfair_Display } from "next/font/google";
 import { site } from "@/data/site";
 import { ShopProvider } from "@/lib/shop-context";
+import { jsonLd } from "@/lib/seo";
 import BrandLoader from "@/components/layout/BrandLoader";
 import CartDrawer from "@/components/layout/CartDrawer";
 import Footer from "@/components/layout/Footer";
@@ -42,13 +43,31 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  applicationName: site.name,
+  keywords: [
+    "homemade namkeen",
+    "homemade Indian snacks",
+    "traditional Indian snacks online",
+    "chakli",
+    "mathri",
+    "gujiya",
+    "bhujia",
+    "namkeen mix",
+    "festive snacks",
+    "Gharwali Baat",
+  ],
+  category: "food",
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: site.name,
     locale: "en_IN",
-    images: [{ url: "/brand/hero/hero-chakli-clean.jpg", width: 1672, height: 941, alt: "Homemade chakli, namkeen and bhujia" }],
+    url: "/",
+    title: `${site.name} | ${site.taglineLatin}`,
+    description: site.description,
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", title: `${site.name} | ${site.taglineLatin}`, description: site.description },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
@@ -58,13 +77,35 @@ export const viewport: Viewport = {
 // Marks the session as "seen" so the brand loader only plays on the first visit.
 const loaderScript = `try{if(sessionStorage.getItem('gwb-seen'))document.documentElement.dataset.seen='1';else sessionStorage.setItem('gwb-seen','1')}catch(e){}`;
 
-const organizationLd = {
+const sameAs = [site.social.instagram, site.social.facebook].filter(Boolean);
+
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.name,
-  url: site.url,
-  logo: `${site.url}/brand/logo/logo-dark.png`,
-  slogan: site.taglineLatin,
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      alternateName: "Gharwali Baat",
+      url: site.url,
+      logo: `${site.url}/brand/logo/logo-dark.png`,
+      slogan: site.taglineLatin,
+      ...(sameAs.length > 0 ? { sameAs } : {}),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      url: site.url,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${site.url}/#organization` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: `${site.url}/shop?q={search_term_string}` },
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -93,10 +134,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SearchOverlay />
           <QuickView />
         </ShopProvider>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
       </body>
     </html>
   );

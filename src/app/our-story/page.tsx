@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
 import { DrawRule, MaskReveal, Parallax, Reveal, SplitText } from "@/components/motion/primitives";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import SectionHeading, { Eyebrow } from "@/components/ui/SectionHeading";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Our Story",
-  description: "Gharwali बात was born from the love of homemade taste — traditional recipes, prepared with care and packed with love.",
-};
+  description:
+    "Gharwali बात was born from the love of homemade taste — traditional Indian recipes, prepared with care and packed with love.",
+  path: "/our-story",
+});
 
 const chapters = [
   {
@@ -84,7 +87,7 @@ export default function OurStoryPage() {
       <section className="bg-ivory py-24 md:py-32">
         <Container>
           <SectionHeading eyebrow="What we stand for" title="Small promises," accent="kept every day." />
-          <div className="mt-14 grid border-t border-chocolate/15 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-2 gap-x-6 border-t border-chocolate/15 lg:grid-cols-4">
             {values.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.1} className="border-b border-chocolate/15 py-8 sm:pr-8 lg:border-b-0">
                 <span className="font-serif text-xl italic text-gold">0{i + 1}</span>

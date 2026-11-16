@@ -13,7 +13,7 @@ const collage = [
 
 export default function OurStoryTeaser() {
   return (
-    <section aria-labelledby="our-story" className="overflow-hidden bg-ivory py-24 md:py-36">
+    <section aria-labelledby="our-story" className="overflow-hidden bg-ivory py-20 md:py-36">
       <Container className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
         <div>
           <div id="our-story">
@@ -39,7 +39,15 @@ export default function OurStoryTeaser() {
           </Reveal>
         </div>
 
-        <div className="relative h-[520px] sm:h-[620px]">
+        <div className="grid grid-cols-3 gap-3 sm:hidden">
+          {collage.map((c) => (
+            <div key={c.src} className="relative aspect-[3/4] overflow-hidden rounded-card">
+              <Image src={c.src} alt={c.alt} fill sizes="33vw" className="object-cover" />
+            </div>
+          ))}
+        </div>
+
+        <div className="relative hidden h-[620px] sm:block">
           <span aria-hidden lang="hi" className="pointer-events-none absolute -right-2 bottom-10 font-hindi text-[140px] leading-none text-beige">
             घर
           </span>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatPrice, getCategory, getProduct, products } from "@/data/products";
 import { site } from "@/data/site";
+import { jsonLd, pageMetadata } from "@/lib/seo";
 import AddToBag from "@/components/shop/AddToBag";
 import ProductCard from "@/components/shop/ProductCard";
 import { MaskReveal, Reveal, SplitText } from "@/components/motion/primitives";
@@ -18,11 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
-  return {
-    title: product.name,
-    description: `${product.tagline} ${product.description}`,
-    openGraph: { images: [{ url: product.image, alt: product.name }] },
-  };
+  return pageMetadata({
+    title: `${product.name} (${product.hindi}) — Homemade`,
+    description: `${product.tagline} ${product.description}`.slice(0, 160),
+    path: `/shop/${product.slug}`,
+    image: { url: product.image, alt: `${product.name} by Gharwali बात` },
+  });
 }
 
 function Pending() {
@@ -63,9 +65,22 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     { label: "Delivery", value: "Delivery timelines and charges will be shown at checkout." },
   ];
 
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+      { "@type": "ListItem", position: 2, name: "Shop", item: `${site.url}/shop` },
+      { "@type": "ListItem", position: 3, name: category?.name, item: `${site.url}/shop?category=${category?.slug}` },
+      { "@type": "ListItem", position: 4, name: product.name, item: `${site.url}/shop/${product.slug}` },
+    ],
+  };
+
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
+    url: `${site.url}/shop/${product.slug}`,
+    category: category?.name,
     name: product.name,
     image: `${site.url}${product.image}`,
     description: product.description,
@@ -131,7 +146,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <section className="border-t border-chocolate/10 bg-beige py-20 md:py-28">
           <Container>
             <SectionHeading eyebrow="You may also like" title="More from" accent={`${category?.name}.`} />
-            <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-12 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
               {related.map((p) => (
                 <ProductCard key={p.slug} product={p} />
               ))}
@@ -140,7 +155,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(productLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd)} />
     </>
   );
 }

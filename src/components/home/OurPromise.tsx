@@ -62,21 +62,21 @@ export default function OurPromise() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid border-t border-chocolate/15 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 border-t border-chocolate/15 lg:mt-20 lg:grid-cols-4">
           {promises.map((p, i) => (
             <Reveal
               key={p.title}
               delay={i * 0.12}
-              className={`border-b border-chocolate/15 py-10 sm:px-6 lg:border-b-0 lg:px-8 lg:py-12 ${
+              className={`border-b border-chocolate/15 px-3 py-7 sm:px-6 sm:py-10 lg:border-b-0 lg:px-8 lg:py-12 ${
                 i > 0 ? "lg:border-l" : "lg:pl-0"
-              } ${i % 2 === 1 ? "sm:border-l lg:border-l" : ""}`}
+              } ${i % 2 === 1 ? "border-l" : "max-sm:pl-0"}`}
             >
               <div className="flex items-start justify-between">
-                <LineArt paths={p.art} delay={0.2 + i * 0.12} className="h-16 w-16 text-maroon" />
-                <span className="font-serif text-2xl italic text-gold">0{i + 1}</span>
+                <LineArt paths={p.art} delay={0.2 + i * 0.12} className="h-11 w-11 text-maroon sm:h-16 sm:w-16" />
+                <span className="font-serif text-lg italic text-gold sm:text-2xl">0{i + 1}</span>
               </div>
-              <h3 className="mt-8 font-display text-2xl leading-snug">{p.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-chocolate/65">{p.text}</p>
+              <h3 className="mt-5 font-display text-lg leading-snug sm:mt-8 sm:text-2xl">{p.title}</h3>
+              <p className="mt-2 text-[13px] leading-relaxed text-chocolate/65 sm:mt-3 sm:text-sm">{p.text}</p>
             </Reveal>
           ))}
         </div>

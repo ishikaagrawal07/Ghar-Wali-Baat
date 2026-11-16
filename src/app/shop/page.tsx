@@ -1,16 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { categories, getCategory, products } from "@/data/products";
+import { pageMetadata } from "@/lib/seo";
 import ProductCard from "@/components/shop/ProductCard";
 import { Stagger } from "@/components/motion/primitives";
 import Container from "@/components/ui/Container";
 import PageHeader from "@/components/ui/PageHeader";
 import StaggerCell from "@/components/shop/StaggerCell";
 
-export const metadata: Metadata = {
-  title: "Shop",
-  description: "Shop traditional namkeen, festive specials and homemade Indian snacks from Gharwali बात.",
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string; q?: string }>;
+}): Promise<Metadata> {
+  const { category, q } = await searchParams;
+  const active = getCategory(category);
+  const meta = active
+    ? pageMetadata({
+        title: `${active.name} — Homemade`,
+        description: `${active.blurb} Shop homemade ${active.name.toLowerCase()} from Gharwali बात.`,
+        path: `/shop?category=${active.slug}`,
+        image: { url: active.image, alt: active.name },
+      })
+    : pageMetadata({
+        title: "Shop Homemade Namkeen & Snacks",
+        description:
+          "Shop traditional namkeen, festive specials and chai-time favourites — homemade Indian snacks from Gharwali बात.",
+        path: "/shop",
+      });
+  // Search result pages shouldn't be indexed.
+  return q ? { ...meta, robots: { index: false, follow: true } } : meta;
+}
 
 const sorts = [
   { key: "featured", label: "Featured" },
@@ -87,7 +107,7 @@ export default async function ShopPage({
         {list.length === 0 ? (
           <p className="py-24 text-center text-chocolate/60">Nothing here yet — try another category.</p>
         ) : (
-          <Stagger key={`${active?.slug}-${sort}-${term}`} className="mt-12 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <Stagger key={`${active?.slug}-${sort}-${term}`} className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-12 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3 xl:grid-cols-4">
             {list.map((p) => (
               <StaggerCell key={p.slug}>
                 <ProductCard product={p} />

@@ -71,6 +71,7 @@ export default function Hero() {
       {/* Legibility scrims (maroon-tinted, not decorative) */}
       <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(43,20,14,0.94)_0%,rgba(60,22,28,0.82)_38%,rgba(112,31,50,0.35)_60%,rgba(0,0,0,0)_80%)]" />
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-chocolate/80 to-transparent md:h-1/3" />
+      <div className="absolute inset-0 bg-chocolate/45 md:hidden" />
 
       {/* Decorative motifs */}
       <motion.div style={{ x: driftX, y: driftY }} className="pointer-events-none absolute -left-16 bottom-24 hidden md:block">

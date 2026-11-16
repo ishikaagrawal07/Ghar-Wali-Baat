@@ -40,7 +40,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-maroon text-ivory">
       {/* Newsletter */}
-      <Container className="grid gap-10 border-b border-gold/25 py-20 md:py-24 lg:grid-cols-2 lg:items-end">
+      <Container className="grid gap-10 border-b border-gold/25 py-16 md:py-24 lg:grid-cols-2 lg:items-end">
         <div>
           <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.08]">
             <SplitText text="Stay Connected With" />
@@ -58,8 +58,8 @@ export default function Footer() {
         </Reveal>
       </Container>
 
-      <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-        <div className="space-y-5">
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="col-span-2 space-y-5 lg:col-span-1">
           <Image src="/brand/logo/logo-light.png" alt="Gharwali बात" width={1427} height={645} sizes="160px" className="h-16 w-auto" />
           <p lang="hi" className="font-hindi text-xl text-gold">
             {site.tagline}
@@ -120,7 +120,7 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h3 className={heading}>Customer Support</h3>
           <ul className="mt-5 space-y-4">
             {support.map(({ icon: Icon, label, value, href }) => (

@@ -47,15 +47,25 @@ export default function SignatureCollection() {
       aria-label="Signature collection"
       className={`relative bg-ivory ${pinned ? "md:h-[320vh]" : ""}`}
     >
-      <div className={`overflow-hidden py-24 md:py-0 ${pinned ? "md:sticky md:top-0 md:flex md:h-screen md:items-center" : "md:py-32"}`}>
+      <div className={`overflow-hidden py-20 md:py-0 ${pinned ? "md:sticky md:top-0 md:flex md:h-screen md:items-center" : "md:py-32"}`}>
+        {/* Phones: heading sits above a native swipe rail */}
+        <div className="mb-10 px-5 sm:px-8 md:hidden">
+          <SectionHeading
+            eyebrow="Signature Collection"
+            title="Recipes we've grown up with,"
+            accent="made for your table."
+            description="Our most-loved snacks — each one carrying a little of the kitchen it came from."
+          />
+        </div>
+
         <motion.div
           ref={trackRef}
           style={{ x }}
-          className={`flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:px-8 md:gap-10 lg:px-12 ${
+          className={`flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 sm:scroll-px-8 sm:gap-6 [scrollbar-width:none] sm:px-8 md:gap-10 lg:px-12 ${
             pinned ? "md:w-max md:snap-none md:overflow-visible md:pb-0" : ""
           }`}
         >
-          <div className="flex w-[82vw] shrink-0 snap-start flex-col justify-center gap-8 sm:w-[60vw] md:w-[34vw] md:pr-8 lg:w-[30vw]">
+          <div className="hidden shrink-0 flex-col justify-center gap-8 md:flex md:w-[34vw] md:pr-8 lg:w-[30vw]">
             <SectionHeading
               eyebrow="Signature Collection"
               title="Recipes we've grown up with,"
@@ -79,7 +89,7 @@ export default function SignatureCollection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px -5% 0px 0px" }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: (i % 4) * 0.08 }}
-              className={`w-[72vw] shrink-0 snap-start sm:w-[42vw] md:w-[300px] lg:w-[340px] ${
+              className={`w-[68vw] shrink-0 snap-start sm:w-[42vw] md:w-[300px] lg:w-[340px] ${
                 i % 2 === 1 ? "md:mt-20" : ""
               }`}
             >
@@ -88,6 +98,12 @@ export default function SignatureCollection() {
           ))}
           <div className="w-px shrink-0 md:w-12" aria-hidden />
         </motion.div>
+
+        <div className="mt-8 px-5 sm:px-8 md:hidden">
+          <Button href="/shop" variant="outline" arrow className="w-full">
+            Shop all
+          </Button>
+        </div>
       </div>
     </section>
   );

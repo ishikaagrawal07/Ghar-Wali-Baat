@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { Mail, Phone } from "lucide-react";
 import { site, whatsappLink } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import { WhatsAppIcon } from "@/components/icons/brand";
 import ContactForm from "@/components/shop/ContactForm";
 import Container from "@/components/ui/Container";
 import PageHeader from "@/components/ui/PageHeader";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with Gharwali बात — questions, orders, feedback or partnerships.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us",
+  description: "Get in touch with Gharwali बात — questions about orders, feedback on our snacks, or partnerships.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const wa = whatsappLink();

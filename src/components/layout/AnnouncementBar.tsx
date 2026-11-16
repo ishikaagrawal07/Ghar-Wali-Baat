@@ -22,7 +22,7 @@ export default function AnnouncementBar() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="truncate text-[11px] uppercase tracking-[0.24em] text-ivory/90"
+          className="truncate text-[10px] uppercase tracking-[0.12em] text-ivory/90 sm:text-[11px] sm:tracking-[0.24em]"
           aria-live="polite"
         >
           {announcements[i]}

@@ -1,12 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { categories, productsIn } from "@/data/products";
 import { MaskReveal } from "@/components/motion/primitives";
 import Container from "@/components/ui/Container";
+import { CollectionVisual } from "@/components/shop/ProductVisual";
 import SectionHeading from "@/components/ui/SectionHeading";
 
-// Asymmetric editorial grid: one tall feature, two stacked, one wide banner.
+// Asymmetric editorial grid: one tall feature, two stacked, one wide banner — one per collection.
 const layout = [
   "lg:col-span-7 lg:row-span-2 aspect-[4/5] lg:aspect-auto",
   "lg:col-span-5 aspect-[4/3]",
@@ -19,7 +19,7 @@ export default function CategoryDiscovery() {
     <section aria-labelledby="categories" className="bg-ivory py-24 md:py-32">
       <Container>
         <div id="categories" className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading eyebrow="Discover" title="Find your" accent="favourite flavour." />
+          <SectionHeading eyebrow="Our Collections" title="Four kitchens," accent="one taste of home." />
           <Link
             href="/shop"
             className="text-[12px] font-medium uppercase tracking-[0.2em] text-maroon underline-offset-8 hover:underline"
@@ -32,10 +32,9 @@ export default function CategoryDiscovery() {
           {categories.map((c, i) => (
             <MaskReveal key={c.slug} delay={i * 0.1} className={`relative overflow-hidden rounded-card ${layout[i]} ${i === 0 || i === 3 ? "sm:col-span-2" : ""}`}>
               <Link href={`/shop?category=${c.slug}`} className="group relative block h-full w-full">
-                <Image
-                  src={c.image}
-                  alt=""
-                  fill
+                <CollectionVisual
+                  image={c.image}
+                  category={c.slug}
                   sizes={i === 0 ? "(min-width: 1024px) 58vw, 100vw" : i === 3 ? "100vw" : "(min-width: 1024px) 42vw, 50vw"}
                   className={`object-cover transition-transform duration-[1.4s] ease-(--ease-premium) group-hover:scale-[1.06] ${
                     i === 3 ? "object-[center_60%]" : ""

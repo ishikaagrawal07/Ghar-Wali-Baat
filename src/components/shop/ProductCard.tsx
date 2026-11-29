@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { Eye, Plus } from "lucide-react";
-import { formatPrice, type Product } from "@/data/products";
+import { formatPrice, productsIn, type Product } from "@/data/products";
 import { useBag, useUI } from "@/lib/shop-context";
+import ProductVisual from "./ProductVisual";
 import WishButton from "./WishButton";
 
 export default function ProductCard({
@@ -21,13 +21,20 @@ export default function ProductCard({
   return (
     <article className="group relative flex h-full flex-col">
       <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-beige">
-        <Link href={href} tabIndex={-1} aria-hidden>
-          <Image
-            src={product.image}
+        <Link
+          href={href}
+          tabIndex={-1}
+          aria-hidden
+          className="absolute inset-0 transition-transform duration-[1.2s] ease-(--ease-premium) group-hover:scale-[1.06]"
+        >
+          {/* Photo when we have one; otherwise the pantry label shows the Hindi name */}
+          <ProductVisual
+            image={product.image}
+            category={product.category}
+            hindi={product.hindi}
+            serial={productsIn(product.category).findIndex((p) => p.slug === product.slug) + 1}
             alt={`${product.name} by Gharwali बात`}
-            fill
             sizes={sizes}
-            className="object-cover transition-transform duration-[1.2s] ease-(--ease-premium) group-hover:scale-[1.06]"
           />
         </Link>
         <WishButton slug={product.slug} name={product.name} className="absolute right-2 top-2 max-sm:h-8! max-sm:w-8! sm:right-3 sm:top-3" />
@@ -42,15 +49,18 @@ export default function ProductCard({
       </div>
 
       <div className="flex flex-1 flex-col pt-3 sm:pt-5">
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex flex-col gap-0.5">
           <h3 className="font-display text-base leading-snug text-chocolate sm:text-xl">
             <Link href={href} className="after:absolute after:inset-0 after:content-[''] md:after:hidden">
               {product.name}
             </Link>
           </h3>
-          <span lang="hi" className="font-hindi text-sm text-maroon/80 max-sm:hidden">
-            {product.hindi}
-          </span>
+          {/* The pantry label already carries the Hindi name */}
+          {product.image && (
+            <span lang="hi" className="font-hindi text-sm leading-snug text-maroon/80 max-sm:hidden">
+              {product.hindi}
+            </span>
+          )}
         </div>
         <p className="mb-5 mt-2 text-sm leading-relaxed text-chocolate/65 max-sm:hidden">{product.tagline}</p>
 

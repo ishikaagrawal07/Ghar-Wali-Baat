@@ -136,8 +136,8 @@ export default function Hero() {
               transition={{ duration: 1, ease: EASE, delay: d + 1 }}
               className="mt-7 max-w-lg text-base leading-relaxed text-ivory/80 md:text-lg"
             >
-              Discover the authentic taste of homemade Indian namkeen and traditional snacks, lovingly prepared with
-              care and delivered fresh to your doorstep.
+              Discover the authentic taste of homemade namkeen, traditional snacks, achaar and chutneys — lovingly
+              prepared with care and delivered fresh to your doorstep.
             </motion.p>
 
             <motion.div

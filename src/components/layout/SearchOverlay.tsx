@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -10,6 +9,7 @@ import { useUI } from "@/lib/shop-context";
 import { useOverlay } from "@/lib/use-overlay";
 import { EASE } from "@/components/motion/primitives";
 import Container from "@/components/ui/Container";
+import ProductVisual from "@/components/shop/ProductVisual";
 
 export default function SearchOverlay() {
   const { panel, close } = useUI();
@@ -45,7 +45,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
     const term = q.trim().toLowerCase();
     if (!term) return [];
     return products.filter((p) =>
-      [p.name, p.hindi, p.tagline, categories.find((c) => c.slug === p.category)?.name ?? ""]
+      [p.name, p.hindi, p.tagline, ...(() => { const c = categories.find((c) => c.slug === p.category); return c ? [c.name, c.short, c.hindi] : []; })()]
         .join(" ")
         .toLowerCase()
         .includes(term)
@@ -60,7 +60,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
           autoFocus
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search chakli, namkeen, gujiya…"
+          placeholder="Search achaar, chutney, chakli…"
           aria-label="Search products"
           className="flex-1 bg-transparent font-display text-2xl outline-none placeholder:text-chocolate/30 md:text-4xl"
         />
@@ -77,7 +77,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
       {q.trim() === "" ? (
         <div className="mt-6 flex flex-wrap gap-2">
           <span className="mr-2 self-center text-xs uppercase tracking-[0.2em] text-chocolate/50">Popular</span>
-          {["Chakli", "Bhujia", "Gujiya", "Namkeen Mix"].map((s) => (
+          {["Achaar", "Lahsun Chutney", "Chakli", "Kairi", "Imli", "Bhujia"].map((s) => (
             <button
               key={s}
               type="button"
@@ -101,7 +101,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
             >
               <Link href={`/shop/${p.slug}`} onClick={onClose} className="group block">
                 <div className="relative aspect-square overflow-hidden rounded-card bg-beige">
-                  <Image src={p.image} alt="" fill sizes="200px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <ProductVisual image={p.image} category={p.category} alt="" sizes="200px" size="thumb" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
                 <p className="mt-2 font-display text-lg">{p.name}</p>
               </Link>

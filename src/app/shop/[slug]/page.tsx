@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatPrice, getCategory, getProduct, products } from "@/data/products";
+import { formatPrice, getCategory, getProduct, products, productsIn } from "@/data/products";
 import { site } from "@/data/site";
 import { jsonLd, pageMetadata } from "@/lib/seo";
 import AddToBag from "@/components/shop/AddToBag";
+import ProductVisual from "@/components/shop/ProductVisual";
 import ProductCard from "@/components/shop/ProductCard";
 import { MaskReveal, Reveal, SplitText } from "@/components/motion/primitives";
 import Container from "@/components/ui/Container";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${product.name} (${product.hindi}) — Homemade`,
     description: `${product.tagline} ${product.description}`.slice(0, 160),
     path: `/shop/${product.slug}`,
-    image: { url: product.image, alt: `${product.name} by Gharwali बात` },
+    ...(product.image && { image: { url: product.image, alt: `${product.name} by Gharwali बात` } }),
   });
 }
 
@@ -82,7 +82,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     url: `${site.url}/shop/${product.slug}`,
     category: category?.name,
     name: product.name,
-    image: `${site.url}${product.image}`,
+    ...(product.image && { image: `${site.url}${product.image}` }),
     description: product.description,
     brand: { "@type": "Brand", name: site.name },
     ...(product.price !== null && {
@@ -104,7 +104,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <MaskReveal className="relative aspect-square overflow-hidden rounded-card bg-beige">
-              <Image src={product.image} alt={`${product.name} by Gharwali बात`} fill preload sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <ProductVisual image={product.image} category={product.category} name={product.name} hindi={product.hindi} serial={productsIn(product.category).findIndex((p) => p.slug === product.slug) + 1} alt={`${product.name} by Gharwali बात`} preload sizes="(min-width: 1024px) 50vw, 100vw" />
             </MaskReveal>
           </div>
 

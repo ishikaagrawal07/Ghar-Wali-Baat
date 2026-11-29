@@ -1,17 +1,23 @@
-// Product catalogue.
+// Product catalogue, organised into four collections ("Ghar Ke Namkeen", "Ghar Ka Chatpata",
+// "Ghar Ka Achaar", "Ghar Ki Chutney").
 //
 // IMPORTANT: price, weight, ingredients, allergens, shelf life, storage and nutrition are
 // deliberately `null` until verified by the business. Never fill these in with guesses —
 // the UI shows a clear "to be confirmed" state for anything that is null.
+//
+// Images: achaar & chutney photos live at public/brand/products/<collection>/<slug>.jpg (wired
+// automatically by `pantry()`). Any product with `image: null` renders a designed pantry-label card.
 
-export type CategorySlug = "namkeen" | "traditional" | "crispy" | "festive";
+export type CategorySlug = "namkeen" | "chatpata" | "achaar" | "chutney";
 
 export type Category = {
   slug: CategorySlug;
-  name: string;
+  name: string; // "Ghar Ka Achaar"
+  short: string; // "Achaar" — nav, chips
   hindi: string;
+  noun: string; // Devanagari word used as a large typographic motif
   blurb: string;
-  image: string;
+  image: string | null;
 };
 
 export type Product = {
@@ -19,7 +25,7 @@ export type Product = {
   name: string;
   hindi: string;
   category: CategorySlug;
-  image: string;
+  image: string | null;
   tagline: string;
   description: string;
   signature?: boolean;
@@ -37,31 +43,39 @@ export type Product = {
 export const categories: Category[] = [
   {
     slug: "namkeen",
-    name: "Traditional Namkeen",
-    hindi: "पारंपरिक नमकीन",
-    blurb: "The everyday crunch of an Indian home — for chai, guests and quiet evenings.",
+    name: "Ghar Ke Namkeen",
+    short: "Namkeen",
+    hindi: "घर के नमकीन",
+    noun: "नमकीन",
+    blurb: "The everyday crunch of an Indian home — for chai, for guests and for quiet evenings.",
     image: "/brand/products/namkeen-mix.png",
   },
   {
-    slug: "traditional",
-    name: "Traditional Snacks",
-    hindi: "पारंपरिक स्नैक्स",
-    blurb: "Recipes that have travelled through generations of family kitchens.",
+    slug: "chatpata",
+    name: "Ghar Ka Chatpata",
+    short: "Snacks",
+    hindi: "घर का चटपटा",
+    noun: "चटपटा",
+    blurb: "Chakli, mathri, saloni and festive favourites — the snacks that made every visit special.",
     image: "/brand/products/mathri.png",
   },
   {
-    slug: "festive",
-    name: "Festive Specials",
-    hindi: "त्योहार विशेष",
-    blurb: "The flavours that make a festival feel like home.",
-    image: "/brand/products/gujiya.png",
+    slug: "achaar",
+    name: "Ghar Ka Achaar",
+    short: "Achaar",
+    hindi: "घर का अचार",
+    noun: "अचार",
+    blurb: "Pickles from kitchens across India — the jar that makes every thali complete.",
+    image: "/brand/products/achaar/panchranga-achaar.jpg",
   },
   {
-    slug: "crispy",
-    name: "Crispy & Chai-Time",
-    hindi: "कुरकुरे पल",
-    blurb: "Light, crisp companions for the evening cup of chai.",
-    image: "/brand/products/potato-chips.png",
+    slug: "chutney",
+    name: "Ghar Ki Chutney",
+    short: "Chutney",
+    hindi: "घर की चटनी",
+    noun: "चटनी",
+    blurb: "Chhoti si chutney, badi si swad ki baat — recipes from every corner of India.",
+    image: "/brand/products/chutney/rajasthani-lahsun-chutney.jpg",
   },
 ];
 
@@ -75,12 +89,36 @@ const unverified = {
   nutrition: null,
 } satisfies Partial<Product>;
 
-export const products: Product[] = [
+const story: Record<CategorySlug, string> = {
+  namkeen: "",
+  chatpata: "",
+  achaar:
+    "Made the way pickles have always been made in Indian homes — patiently, and meant to be shared at every meal.",
+  chutney:
+    "A small spoonful that changes the whole plate — the kind of chutney every family swears by.",
+};
+
+/** Compact constructor for the pantry lines (achaar & chutney). */
+function pantry(category: "achaar" | "chutney", name: string, hindi: string, tagline: string): Product {
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return {
+    slug,
+    name,
+    hindi,
+    category,
+    image: `/brand/products/${category}/${slug}.jpg`,
+    tagline,
+    description: story[category],
+    ...unverified,
+  };
+}
+
+const snacks: Product[] = [
   {
     slug: "chakli",
     name: "Chakli",
     hindi: "चकली",
-    category: "traditional",
+    category: "chatpata",
     image: "/brand/products/chakli.png",
     tagline: "Golden spirals with a deep, satisfying crunch.",
     description:
@@ -92,7 +130,7 @@ export const products: Product[] = [
     slug: "gujiya",
     name: "Gujiya",
     hindi: "गुजिया",
-    category: "festive",
+    category: "chatpata",
     image: "/brand/products/gujiya.png",
     tagline: "The crescent-shaped sweet of every Holi kitchen.",
     description:
@@ -116,7 +154,7 @@ export const products: Product[] = [
     slug: "mathri",
     name: "Mathri",
     hindi: "मठरी",
-    category: "traditional",
+    category: "chatpata",
     image: "/brand/products/mathri.png",
     tagline: "Flaky, savoury rounds made for chai.",
     description:
@@ -164,7 +202,7 @@ export const products: Product[] = [
     slug: "mithi-saloni",
     name: "Mithi Saloni",
     hindi: "मीठी सलोनी",
-    category: "festive",
+    category: "chatpata",
     image: "/brand/products/mithi-saloni.png",
     tagline: "A gently sweet take on a family classic.",
     description:
@@ -176,7 +214,7 @@ export const products: Product[] = [
     slug: "saloni",
     name: "Saloni",
     hindi: "सलोनी",
-    category: "traditional",
+    category: "chatpata",
     image: "/brand/products/saloni.png",
     tagline: "Flaky, savoury and made for sharing.",
     description:
@@ -187,7 +225,7 @@ export const products: Product[] = [
     slug: "soya-sticks",
     name: "Soya Sticks",
     hindi: "सोया स्टिक्स",
-    category: "traditional",
+    category: "namkeen",
     image: "/brand/products/soya-sticks.png",
     tagline: "Crisp sticks with a satisfying bite.",
     description: "A crunchy, snackable stick for the moments between meals.",
@@ -197,7 +235,7 @@ export const products: Product[] = [
     slug: "potato-chips",
     name: "Potato Chips",
     hindi: "आलू चिप्स",
-    category: "crispy",
+    category: "namkeen",
     image: "/brand/products/potato-chips.png",
     tagline: "Thin, light and homestyle.",
     description: "Thin, light potato chips with the simple, homestyle taste you remember.",
@@ -207,13 +245,41 @@ export const products: Product[] = [
     slug: "biscuits",
     name: "Biscuits",
     hindi: "बिस्कुट",
-    category: "crispy",
+    category: "chatpata",
     image: "/brand/products/biscuits.png",
     tagline: "Simple, homestyle biscuits for your chai.",
     description: "Simple biscuits made for dunking into a hot cup of chai.",
     ...unverified,
   },
 ];
+
+const achaar: Product[] = [
+  pantry("achaar", "Rajasthani Kairi Achaar", "राजस्थानी कैरी अचार", "Raw mango pickle with the bold spice of a Rajasthani kitchen."),
+  pantry("achaar", "Punjabi Achaar", "पंजाबी अचार", "A hearty Punjabi-style pickle, made for a stack of hot parathas."),
+  pantry("achaar", "Khatta Meetha Nimbu Achaar", "खट्टा मीठा नींबू अचार", "Lemon pickle that balances sweet and sour in every bite."),
+  pantry("achaar", "Bharwa Hari Mirch Achaar", "भरवां हरी मिर्च अचार", "Stuffed green chillies with a fiery, generous masala."),
+  pantry("achaar", "Lahsuni Achaar", "लहसुनी अचार", "Garlic pickle with a deep, warming bite."),
+  pantry("achaar", "Aam Ki Launji", "आम की लौंजी", "A sweet-spiced mango relish from summer kitchens."),
+  pantry("achaar", "Gujarati Methia Keri", "गुजराती मेथिया केरी", "Gujarat's beloved raw mango pickle with methi."),
+  pantry("achaar", "Kesar Aam Chhundo", "केसर आम छुंदो", "Grated Kesar mango, sweet and gently spiced — a Gujarati classic."),
+  pantry("achaar", "Amla Masala Achaar", "आंवला मसाला अचार", "Indian gooseberry in a tangy, spiced masala."),
+  pantry("achaar", "Panchranga Achaar", "पंचरंगा अचार", "A colourful mixed pickle — five flavours in one jar."),
+  pantry("achaar", "Chatpata Adrak Achaar", "चटपटा अदरक अचार", "Zingy ginger pickle with a chatpata kick."),
+];
+
+const chutney: Product[] = [
+  pantry("chutney", "Rajasthani Lahsun Chutney", "राजस्थानी लहसुन चटनी", "Fiery garlic chutney from the heart of Rajasthan."),
+  pantry("chutney", "Indori Tikhi Lahsun Chutney", "इंदौरी तीखी लहसुन चटनी", "Indore's sharp, spicy garlic chutney."),
+  pantry("chutney", "Marwari Lal Mirch Chutney", "मारवाड़ी लाल मिर्च चटनी", "Red chilli chutney with true Marwari heat."),
+  pantry("chutney", "Gujarati Khajur Imli Chutney", "गुजराती खजूर इमली चटनी", "Dates and tamarind — sweet, tangy and made for chaat."),
+  pantry("chutney", "Khatta Meetha Imli Chutney", "खट्टी मीठी इमली चटनी", "The sweet-sour tamarind chutney of every Indian chaat."),
+  pantry("chutney", "Desi Moongfali Chutney", "देसी मूंगफली चटनी", "A nutty, rustic peanut chutney with a homely warmth."),
+  pantry("chutney", "Hari Mirch Thecha", "हरी मिर्च ठेचा", "Coarsely pounded green chilli thecha, bold and rustic."),
+  pantry("chutney", "Lehsun Moongfali Chutney", "लहसुन मूंगफली चटनी", "Garlic and peanut, pounded together into something irresistible."),
+  pantry("chutney", "Madrasi Curry Patta Chutney", "मद्रासी करी पत्ता चटनी", "Curry leaf chutney with a South Indian soul."),
+];
+
+export const products: Product[] = [...snacks, ...achaar, ...chutney];
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);

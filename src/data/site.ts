@@ -8,7 +8,7 @@ export const site = {
   tagline: "जहाँ स्वाद मिले घर जैसा",
   taglineLatin: "Jahan Swad Mile Ghar Jaisa",
   description:
-    "Gharwali बात brings the authentic taste of Indian homes to your doorstep — traditional namkeen and homemade snacks, prepared with care and packed with love.",
+    "Gharwali बात brings the authentic taste of Indian homes to your doorstep — homemade namkeen, traditional snacks, achaar and chutneys, prepared with care and packed with love.",
   fssai: "21426170003238",
 
   // TODO: fill in once confirmed by the business.
@@ -24,6 +24,7 @@ export const site = {
 } as const;
 
 export const announcements = [
+  "New · Ghar Ka Achaar & Ghar Ki Chutney",
   "Bringing Ghar Ka Swaad To Your Doorstep",
   "Freshly Prepared · Carefully Packed · Delivered With Love",
   "Traditional recipes from Indian home kitchens",

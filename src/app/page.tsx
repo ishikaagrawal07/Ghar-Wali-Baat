@@ -7,6 +7,7 @@ import ArtOfPackaging from "@/components/home/ArtOfPackaging";
 import CustomerLove from "@/components/home/CustomerLove";
 import OurStoryTeaser from "@/components/home/OurStoryTeaser";
 import InstagramGallery from "@/components/home/InstagramGallery";
+import PantryExplorer from "@/components/home/PantryExplorer";
 
 // Section rhythm alternates dark → light → beige so the scroll reads like chapters.
 // The newsletter lives at the top of the footer (shared by every page).
@@ -15,9 +16,10 @@ export default function Home() {
     <>
       <Hero />
       <SignatureCollection />
+      <CategoryDiscovery />
       <OurPromise />
       <GharwaliExperience />
-      <CategoryDiscovery />
+      <PantryExplorer />
       <ArtOfPackaging />
       <CustomerLove />
       <OurStoryTeaser />

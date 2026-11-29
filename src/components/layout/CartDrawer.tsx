@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ShoppingBag, X } from "lucide-react";
@@ -11,6 +10,7 @@ import { useOverlay } from "@/lib/use-overlay";
 import { EASE } from "@/components/motion/primitives";
 import Button from "@/components/ui/Button";
 import QuantityStepper from "@/components/shop/QuantityStepper";
+import ProductVisual from "@/components/shop/ProductVisual";
 
 export default function CartDrawer() {
   const { panel, close } = useUI();
@@ -82,7 +82,7 @@ export default function CartDrawer() {
                         className="flex gap-4 py-5"
                       >
                         <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-card bg-beige">
-                          <Image src={product.image} alt="" fill sizes="80px" className="object-cover" />
+                          <ProductVisual image={product.image} category={product.category} alt="" sizes="80px" size="thumb" />
                         </div>
                         <div className="flex flex-1 flex-col">
                           <div className="flex items-start justify-between gap-2">

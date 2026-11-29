@@ -1,15 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
-import { formatPrice, getCategory, getProduct } from "@/data/products";
+import { formatPrice, getCategory, getProduct, productsIn } from "@/data/products";
 import { useUI } from "@/lib/shop-context";
 import { useOverlay } from "@/lib/use-overlay";
 import { EASE } from "@/components/motion/primitives";
 import AddToBag from "@/components/shop/AddToBag";
+import ProductVisual from "@/components/shop/ProductVisual";
 
 export default function QuickView() {
   const { quickView, setQuickView } = useUI();
@@ -38,7 +38,7 @@ export default function QuickView() {
             className="relative grid max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-panel bg-ivory text-chocolate md:grid-cols-2"
           >
             <div className="relative aspect-square bg-beige">
-              <Image src={product.image} alt={product.name} fill sizes="(min-width: 768px) 450px, 100vw" className="object-cover" />
+              <ProductVisual image={product.image} category={product.category} name={product.name} hindi={product.hindi} serial={productsIn(product.category).findIndex((p) => p.slug === product.slug) + 1} alt={product.name} sizes="(min-width: 768px) 450px, 100vw" />
             </div>
             <div className="flex flex-col p-6 md:p-10">
               <button

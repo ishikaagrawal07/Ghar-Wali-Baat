@@ -20,7 +20,7 @@ export async function generateMetadata({
         title: `${active.name} — Homemade`,
         description: `${active.blurb} Shop homemade ${active.name.toLowerCase()} from Gharwali बात.`,
         path: `/shop?category=${active.slug}`,
-        image: { url: active.image, alt: active.name },
+        ...(active.image && { image: { url: active.image, alt: active.name } }),
       })
     : pageMetadata({
         title: "Shop Homemade Namkeen & Snacks",
@@ -47,7 +47,13 @@ export default async function ShopPage({
   const term = q?.trim().toLowerCase();
 
   let list = active ? products.filter((p) => p.category === active.slug) : products;
-  if (term) list = list.filter((p) => `${p.name} ${p.hindi} ${p.tagline}`.toLowerCase().includes(term));
+  if (term)
+    list = list.filter((p) => {
+      const c = getCategory(p.category);
+      return `${p.name} ${p.hindi} ${p.tagline} ${c?.name} ${c?.short} ${c?.hindi}`.toLowerCase().includes(term);
+    });
+  // "All" + featured + no search → show the catalogue grouped by collection.
+  const grouped = !active && !term && sort === "featured";
   if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
 
   const href = (params: { category?: string; sort?: string }) => {
@@ -68,7 +74,9 @@ export default async function ShopPage({
   return (
     <>
       <PageHeader eyebrow="Shop" title={active ? active.name : "The Homemade"} accent={active ? undefined : "Collection."}>
-        {active ? active.blurb : "Traditional namkeen, festive specials and chai-time favourites — made the way Indian homes have always made them."}
+        {active
+          ? active.blurb
+          : "Namkeen, chatpata snacks, achaar and chutneys — made the way Indian homes have always made them."}
       </PageHeader>
 
       <Container className="py-12 md:py-16">
@@ -106,6 +114,40 @@ export default async function ShopPage({
 
         {list.length === 0 ? (
           <p className="py-24 text-center text-chocolate/60">Nothing here yet — try another category.</p>
+        ) : grouped ? (
+          <div className="mt-6 space-y-20 md:space-y-28">
+            {categories.map((c) => {
+              const items = list.filter((p) => p.category === c.slug);
+              return (
+                <section key={c.slug} aria-labelledby={`group-${c.slug}`} className="scroll-mt-32">
+                  <div className="flex items-end justify-between gap-6 border-b border-chocolate/10 pb-5 pt-8">
+                    <div>
+                      <p lang="hi" className="font-hindi text-sm text-maroon md:text-base">
+                        {c.hindi}
+                      </p>
+                      <h2 id={`group-${c.slug}`} className="mt-1 font-display text-3xl md:text-4xl">
+                        {c.name} <span className="align-middle text-sm text-chocolate/45">· {items.length}</span>
+                      </h2>
+                      <p className="mt-2 max-w-xl text-sm text-chocolate/60 max-sm:hidden">{c.blurb}</p>
+                    </div>
+                    <Link
+                      href={href({ category: c.slug })}
+                      className="shrink-0 text-[11px] font-medium uppercase tracking-[0.2em] text-maroon underline-offset-8 hover:underline"
+                    >
+                      View all →
+                    </Link>
+                  </div>
+                  <Stagger className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3 xl:grid-cols-4">
+                    {items.map((p) => (
+                      <StaggerCell key={p.slug}>
+                        <ProductCard product={p} />
+                      </StaggerCell>
+                    ))}
+                  </Stagger>
+                </section>
+              );
+            })}
+          </div>
         ) : (
           <Stagger key={`${active?.slug}-${sort}-${term}`} className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-12 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3 xl:grid-cols-4">
             {list.map((p) => (

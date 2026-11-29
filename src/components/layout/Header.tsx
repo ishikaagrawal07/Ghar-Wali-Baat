@@ -13,12 +13,14 @@ import { useOverlay } from "@/lib/use-overlay";
 import { EASE } from "@/components/motion/primitives";
 import Container from "@/components/ui/Container";
 import AnnouncementBar from "./AnnouncementBar";
+import { CollectionVisual } from "@/components/shop/ProductVisual";
 
 const links = [
-  { label: "Home", href: "/" },
   { label: "Shop All", href: "/shop", mega: true },
   { label: "Namkeen", href: "/shop?category=namkeen" },
-  { label: "Traditional Snacks", href: "/shop?category=traditional" },
+  { label: "Snacks", href: "/shop?category=chatpata" },
+  { label: "Achaar", href: "/shop?category=achaar" },
+  { label: "Chutney", href: "/shop?category=chutney" },
   { label: "Our Story", href: "/our-story" },
   { label: "Contact", href: "/contact" },
 ];
@@ -89,7 +91,7 @@ export default function Header() {
             </div>
 
             <nav aria-label="Primary" className="hidden lg:block">
-              <ul className="flex items-center gap-8 xl:gap-10">
+              <ul className="flex items-center gap-6 xl:gap-9">
                 {links.map((l) => (
                   <li key={l.href} onMouseEnter={() => setMega(!!l.mega)}>
                     {l.mega ? (
@@ -196,7 +198,7 @@ function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
               Shop the <span className="font-serif italic text-maroon">collection</span>
             </p>
             <p className="mt-3 text-sm leading-relaxed text-chocolate/65">
-              Traditional recipes from Indian home kitchens.
+              Namkeen, snacks, achaar and chutney — from Indian home kitchens.
             </p>
           </div>
           <Link
@@ -216,10 +218,9 @@ function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
           >
             <Link href={`/shop?category=${c.slug}`} onClick={onNavigate} className="group block">
               <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-beige">
-                <Image
-                  src={c.image}
-                  alt=""
-                  fill
+                <CollectionVisual
+                  image={c.image}
+                  category={c.slug}
                   sizes="240px"
                   className="object-cover transition-transform duration-700 ease-(--ease-premium) group-hover:scale-105"
                 />
